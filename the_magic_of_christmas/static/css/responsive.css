@@ -1,0 +1,33 @@
+@media (max-width:1180px){
+  #nav a i{display:none}
+  #nav{left:1rem;transform:none}
+}
+@media (max-width:900px){
+  .bake-grid,.card-grid{grid-template-columns:1fr}
+  .bake-grid .baker{order:-1}
+}
+@media (max-width:760px){
+  #nav{top:auto;bottom:0;left:0;right:0;border-radius:22px 22px 0 0;justify-content:space-around;padding:.4rem .2rem calc(.4rem + env(safe-area-inset-bottom))}
+  #nav a{flex-direction:column;align-items:center;gap:0;font-size:.72rem;padding:.3rem .25rem;min-width:0;min-height:48px}
+  #nav a i{display:block;font-size:1.1rem}
+  #audio-controls{flex-direction:row;top:.6rem;right:.6rem}
+  .screen{padding:4rem .8rem 6.5rem}
+  #entrance{padding:0}
+  .hero{padding-top:13vh}
+  .big-tree{width:46vw;right:2%;bottom:80px}
+  .moon{width:60px;height:60px;top:9%}
+  /* The village becomes a winding two-column path on phones. */
+  #village{padding-bottom:0}
+  .moon.small{display:none}
+  .village-map{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem .5rem;align-content:start;padding:1rem .6rem 8rem;min-height:640px;margin:0 -.8rem}
+  .village-map .landscape{height:100%}
+  .place{position:relative;inset:auto;width:100%;max-width:220px;justify-self:center}
+  .place:nth-of-type(even){margin-top:2.5rem}
+  .place:last-of-type{grid-column:1/-1;width:62%}
+  .place span{font-size:.82rem}
+  .stage{aspect-ratio:4/3;border-radius:22px}
+  .bakery-stage{aspect-ratio:2/1}
+  .gift-grid{grid-template-columns:repeat(2,1fr);padding-inline:0}
+  .gift{height:135px}
+  .frost-wrap{width:36%;left:6%}
+}

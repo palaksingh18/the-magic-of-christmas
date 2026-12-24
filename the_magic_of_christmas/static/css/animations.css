@@ -1,0 +1,57 @@
+@keyframes twinkle{50%{opacity:.2;transform:scale(.6)}}
+@keyframes glow{50%{box-shadow:0 0 90px 30px #f4d49a66}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes shimmer{to{background-position:-250% 0}}
+@keyframes drift{from{left:-280px}to{left:100%}}
+@keyframes flicker{50%{opacity:.7}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(18deg)}80%{transform:rotate(-8deg)}}
+@keyframes tilt{0%,75%,100%{transform:rotate(0)}85%{transform:rotate(5deg)}}
+@keyframes hop{30%{transform:translateY(-35px)}55%{transform:translateY(0)}70%{transform:translateY(-12px)}}
+@keyframes wag{50%{transform:rotate(-14deg)}}
+@keyframes smoke{from{opacity:.6;transform:translateY(8px)}to{opacity:0;transform:translateY(-14px)}}
+@keyframes bounce{to{height:12px}}
+@keyframes shake{20%,60%{transform:rotate(-7deg)}40%,80%{transform:rotate(7deg)}}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) rotateY(-70deg) scale(.85)}}
+@keyframes burst{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.3) rotate(200deg)}}
+@keyframes ascend{to{bottom:92%;opacity:0;transform:rotate(360deg) scale(.3)}}
+@keyframes paw{0%,100%{opacity:0}40%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.screen.active{animation:rise .6s ease both}
+#entrance.active{animation:none}
+#entrance h1{animation:rise 1.2s ease both}.tagline{animation:rise 1.2s .3s ease both}#enter{animation:rise 1s .7s ease both}
+.hero h1 em{animation:shimmer 6s linear infinite}
+#sky i{animation:twinkle 3s ease-in-out infinite}
+.moon{animation:glow 5s ease-in-out infinite;box-shadow:0 0 60px 14px #f4d49a44}
+.cloud{animation:drift 70s linear infinite}
+.window{animation:flicker 3s ease-in-out infinite}
+.lights circle{animation:flicker 1.6s ease-in-out infinite}.lights circle:nth-of-type(odd){animation-delay:.8s}
+.big-tree,.wish-elf,.gift-tree{animation:float 6s ease-in-out infinite}
+.blink,.head,.wave,.tail{transform-box:fill-box}
+.blink{transform-origin:center;animation:blink 4.5s infinite}
+.head{transform-origin:50% 90%;animation:tilt 7s ease-in-out infinite}
+.wave{transform-origin:0 100%;animation:wave 4s ease-in-out infinite}
+.idle{animation:float 3.5s ease-in-out infinite}
+.hop{animation:hop .9s ease}
+.tail{transform-origin:0 100%;animation:wag 2s ease-in-out infinite}
+.glow{animation:flicker 2s infinite}
+.paws b{opacity:0;animation:paw 3s infinite}.paws b:nth-child(2){animation-delay:.5s}.paws b:nth-child(3){animation-delay:1s}
+.smoke{animation:smoke 3s linear infinite}
+.fire{transform-box:fill-box;transform-origin:bottom;animation:flicker .5s infinite}
+.bubble.pop,.modal-card{animation:rise .4s ease both}
+.gift.shake{animation:shake .6s}
+.modal.closing{opacity:0;transition:opacity .25s}
+#card.reveal{animation:unfold .9s ease both}
+.wish-card p.swap{animation:rise .7s ease both}
+.spark{animation:burst .9s ease-out forwards}
+.flake{animation:ascend 2.4s ease-in forwards}
+.wish-star{animation:twinkle 2.4s infinite}
+.btn.loading::after{content:"";width:16px;height:16px;margin-left:.5rem;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;position:static}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #snow{display:none}
+  .paws b{opacity:1}
+}

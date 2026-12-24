@@ -1,0 +1,61 @@
+{# Original SVG characters. One macro per design keeps them consistent everywhere. #}
+{% macro eyes(x1, x2, y, r=7) -%}
+<g class="blink"><ellipse cx="{{x1}}" cy="{{y}}" rx="{{r}}" ry="{{r+2}}" fill="#142B3D"/><ellipse cx="{{x2}}" cy="{{y}}" rx="{{r}}" ry="{{r+2}}" fill="#142B3D"/><circle cx="{{x1+2}}" cy="{{y-3}}" r="2.5" fill="#fff"/><circle cx="{{x2+2}}" cy="{{y-3}}" r="2.5" fill="#fff"/></g>
+{%- endmacro %}
+
+{% macro elf(who='lumi') -%}
+{% set c = {'lumi': ('#B84D4C','#315B50','#8a4a2b','#f6c9a6'), 'pip': ('#477C65','#B84D4C','#d9822b','#eab58c'), 'noel': ('#6f5f9c','#203E55','#3b2a2a','#c98e6b')}[who] %}
+<svg viewBox="0 0 200 260" class="elf elf-{{who}}" aria-hidden="true">
+ <ellipse cx="100" cy="248" rx="55" ry="8" fill="#000" opacity=".2"/>
+ <g class="idle">
+  <path d="M82 205v30h-22q-8 10 4 12h30v-42zM118 205v30h22q8 10-4 12h-30v-42z" fill="#5a3328"/>
+  <circle cx="60" cy="236" r="4" fill="#F4D49A"/><circle cx="140" cy="236" r="4" fill="#F4D49A"/>
+  <path d="M72 138q28-14 56 0l18 72q-46 18-92 0z" fill="{{c[1]}}"/>
+  <path d="M72 140l14 20 14-18 14 18 14-20" fill="#FFF8ED"/>
+  <rect x="62" y="181" width="76" height="9" rx="4" fill="#5a3328"/><rect x="92" y="178" width="16" height="15" rx="3" fill="#F4D49A"/>
+  <path d="M76 148q-30 14-30 44" stroke="{{c[1]}}" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="46" cy="194" r="10" fill="{{c[3]}}"/>
+  <g class="wave"><path d="M124 148q32 6 36-32" stroke="{{c[1]}}" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="161" cy="112" r="11" fill="{{c[3]}}"/></g>
+  <g class="head">
+   <path d="M56 88L18 66q4 34 40 42zM144 88l38-22q-4 34-40 42z" fill="{{c[3]}}"/>
+   <circle cx="100" cy="98" r="48" fill="{{c[3]}}"/>
+   <path d="M54 92q2-40 46-40t46 40q-20-6-28-20-20 22-64 20z" fill="{{c[2]}}"/>
+   {{ eyes(82,118,100) }}
+   <circle cx="68" cy="117" r="9" fill="#e8736f" opacity=".55"/><circle cx="132" cy="117" r="9" fill="#e8736f" opacity=".55"/>
+   {% if who=='pip' %}<path d="M82 120q18 26 36 0z" fill="#7a2e35"/>{% else %}<path d="M84 122q16 14 32 0" stroke="#7a2e35" stroke-width="4" fill="none" stroke-linecap="round"/>{% endif %}
+   {% if who=='noel' %}<g fill="none" stroke="#F4D49A" stroke-width="3"><circle cx="82" cy="100" r="14"/><circle cx="118" cy="100" r="14"/><path d="M96 100h8"/></g>{% endif %}
+   <path d="M52 70Q70 8 122 18q40 8 50 46-22-22-36-8 8 8 10 16-46-18-94-2z" fill="{{c[0]}}"/>
+   <path d="M50 72q48-24 98 0" stroke="#FFF8ED" stroke-width="13" fill="none" stroke-linecap="round"/>
+   <circle cx="172" cy="66" r="9" fill="#F4D49A"/><path d="M165 67h14" stroke="#a77b35" stroke-width="2"/>
+  </g>
+  <circle cx="100" cy="164" r="6" fill="#F4D49A"/>
+ </g>
+</svg>
+{%- endmacro %}
+
+{% macro cookie_baker() -%}
+<svg viewBox="0 0 200 240" class="elf" aria-hidden="true">
+ <g class="idle">
+  <g fill="#b9763f"><circle cx="100" cy="65" r="48"/><rect x="68" y="100" width="64" height="85" rx="28"/><path d="M76 125L36 145M124 125l40 20M84 172l-18 46M116 172l18 46" stroke="#b9763f" stroke-width="34" stroke-linecap="round"/></g>
+  <g fill="none" stroke="#FFF8ED" stroke-width="5" stroke-linecap="round"><path d="M34 134l8 20M166 134l-8 20M55 208q10 10 22 2M123 210q12 8 22-2M70 34q10-10 16 0t16 0 16 0 14 2"/></g>
+  {{ eyes(82,118,62) }}
+  <circle cx="68" cy="80" r="8" fill="#e8736f" opacity=".7"/><circle cx="132" cy="80" r="8" fill="#e8736f" opacity=".7"/>
+  <path d="M82 82q18 18 36 0" stroke="#FFF8ED" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M62 105q38 22 76 0v16q-38 20-76 0zM118 118l14 40 -18 4-8-38z" fill="#B84D4C"/>
+  <circle cx="100" cy="146" r="7" fill="#477C65"/><circle cx="100" cy="166" r="7" fill="#B84D4C"/>
+ </g>
+</svg>
+{%- endmacro %}
+
+{% macro frost() -%}
+<svg viewBox="0 0 240 200" class="frost" aria-hidden="true">
+ <g class="tail"><path d="M150 140q80 20 70-70-4-30-22-34 14 40-12 56-20 12-46 18z" fill="#F8F5EC"/><path d="M198 36q18 4 22 34-12-14-28-8z" fill="#C8DDE8"/></g>
+ <ellipse cx="120" cy="142" rx="58" ry="42" fill="#F8F5EC"/>
+ <path d="M92 160v30M140 165v25" stroke="#e3ecf2" stroke-width="20" stroke-linecap="round"/>
+ <g class="head"><path d="M42 70L36 14l42 34zM118 70l12-56-44 34z" fill="#F8F5EC"/><path d="M48 54l-4-26 20 20zM112 54l8-26-22 20z" fill="#B9A8D0"/>
+  <path d="M28 88q4-48 52-48t52 48q-20 46-52 48-32-2-52-48z" fill="#fff"/>
+  {{ eyes(60,100,85,8) }}
+  <ellipse cx="80" cy="108" rx="8" ry="6" fill="#203E55"/><path d="M70 118q10 9 20 0" stroke="#203E55" stroke-width="3" fill="none"/>
+  <path class="glow" d="M80 48v22M70 53l20 12M90 53L70 65" stroke="#6fd8f0" stroke-width="4" stroke-linecap="round"/></g>
+ <path d="M50 126q32 22 66 0v18q-34 18-66 0zM104 140l20 36-18 6-12-36z" fill="#8fc3df"/>
+</svg>
+{%- endmacro %}

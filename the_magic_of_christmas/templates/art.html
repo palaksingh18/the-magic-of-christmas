@@ -1,0 +1,63 @@
+{# Original SVG scenery for the village and location rooms. #}
+{% macro pine(x, y, s=1, fill='#315B50') -%}
+<g transform="translate({{x}} {{y}}) scale({{s}})"><path d="M-6 0h12v18h-12z" fill="#4a3228"/><path d="M0-110L32-60H18L46-25H28L56 6H-56L-28-25H-46L-18-60H-32z" fill="{{fill}}"/><path d="M0-110L20-78Q8-86 0-76T-20-78zM-30-25q14 9 26 0t26 0l6 0 -10-10h-42z" fill="#F8F5EC" opacity=".9"/></g>
+{%- endmacro %}
+
+{% macro lights(y, w=1200) -%}
+<g class="lights"><path d="M0 {{y}}{% for i in range(8) %}q{{w/16}} 34 {{w/8}} 0{% endfor %}" fill="none" stroke="#26483f" stroke-width="3"/>
+{% for i in range(32) %}<circle cx="{{ (i*w/32 + w/64)|round }}" cy="{{ y + (13 if i%4 in (1,2) else 7) + 4 }}" r="6" fill="{{ ['#F4D49A','#e06b68','#7fc3a0','#9fd4ee'][i%4] }}"/>{% endfor %}</g>
+{%- endmacro %}
+
+{% macro house(kind) -%}
+<svg viewBox="0 0 240 210" aria-hidden="true">
+ <ellipse cx="120" cy="196" rx="110" ry="13" fill="#F8F5EC"/>
+{% if kind=='workshop' %}
+ <path class="smoke" d="M178 40q-14-14 0-26t0-22" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".5"/>
+ <path d="M166 40h24v50h-24z" fill="#963F46"/><path d="M35 90h170v106H35z" fill="#8c5a3c"/><path d="M35 112h170M35 136h170M35 160h170" stroke="#6e432c" stroke-width="3"/>
+ <path d="M14 98L120 24l106 74z" fill="#B84D4C"/><path d="M14 98L120 24l106 74-14 4q-12-18-26-4t-28 0-30 0-30 0-28 0-30 0z" fill="#F8F5EC"/>
+ <path d="M99 196v-52a21 21 0 0142 0v52z" fill="#315B50"/><circle cx="132" cy="170" r="4" fill="#F4D49A"/>
+ <g class="window" fill="#F4D49A" stroke="#4a2d20" stroke-width="5"><path d="M50 118h34v34H50zM156 118h34v34h-34z"/></g><circle cx="120" cy="84" r="14" fill="none" stroke="#315B50" stroke-width="9"/><circle cx="120" cy="96" r="5" fill="#B84D4C"/>
+{% elif kind=='bakery' %}
+ <path class="smoke" d="M66 46q14-14 0-26t0-24" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".5"/>
+ <path d="M54 46h24v46H54z" fill="#7b4a2a"/><path d="M38 92h164v104H38z" fill="#b9763f"/><path d="M20 100L120 30l100 70z" fill="#8a4f2a"/>
+ <path d="M20 100L120 30l100 70q-10 16-22 0-12 16-24 0-12 16-24 0-12 16-24 0-12 16-24 0-12 16-24 0-12 16-24 0-12 16-34 0" fill="#FFF8ED"/>
+ <g class="window" fill="#F4D49A" stroke="#FFF8ED" stroke-width="6"><circle cx="72" cy="142" r="20"/><circle cx="168" cy="142" r="20"/></g>
+ <path d="M98 196v-48a22 22 0 0144 0v48z" fill="#963F46" stroke="#FFF8ED" stroke-width="5"/>
+ <g stroke-width="10" stroke-linecap="round" fill="none"><path id="cc{{kind}}" d="M30 196v-70q0-14 14-10M210 196v-70q0-14-14-10" stroke="#fff"/><path d="M30 196v-70q0-14 14-10M210 196v-70q0-14-14-10" stroke="#B84D4C" stroke-dasharray="9 11"/></g>
+ <circle cx="120" cy="74" r="13" fill="#d99a5b" stroke="#FFF8ED" stroke-width="3"/>
+{% elif kind=='forest' %}
+ {{ pine(62,176,1.2,'#28495a') }}{{ pine(182,176,1.25,'#28495a') }}{{ pine(30,188,0.8) }}{{ pine(212,190,0.75) }}
+ <path d="M80 196v-60q40-52 80 0v60" fill="#142B3D" opacity=".7"/><path d="M76 196v-62q44-58 88 0v62" fill="none" stroke="#B9A8D0" stroke-width="9"/>
+ <path class="window" d="M120 110v40M103 120l34 20M137 120l-34 20" stroke="#aee9ff" stroke-width="5" stroke-linecap="round"/>
+ <g class="window" fill="#7fe3f5"><path d="M50 196v-10q14-22 28 0v10zM170 196v-8q11-18 22 0v8z"/></g>
+{% elif kind=='gifts' %}
+ <path d="M36 86h168v110H36z" fill="#203E55"/><path d="M24 90Q120-6 216 90z" fill="#315B50"/><path d="M24 90Q120-6 216 90q-48-30-96-30T24 90z" fill="#F8F5EC"/>
+ <path d="M28 88h184v18{% for i in range(8) %}q-11.5 18-23 0{% endfor %}z" fill="#B84D4C"/>
+ <path class="window" d="M50 120h90v54H50z" fill="#F4D49A"/><path d="M162 196v-72h30v72z" fill="#963F46"/>
+ <g><path d="M58 148h24v26H58z" fill="#B84D4C"/><path d="M88 138h22v36H88z" fill="#477C65"/><path d="M115 153h20v21h-20z" fill="#6f5f9c"/><path d="M70 148v26M99 138v36M125 153v21" stroke="#FFF8ED" stroke-width="4"/></g>
+ <path d="M106 40h28v24h-28zM120 40v24M120 40q-22-20 0-14 22-6 0 14" fill="#B84D4C" stroke="#F4D49A" stroke-width="4"/>
+{% else %}
+ {{ pine(120,176,1.55,'#2f6450') }}
+ <path class="window" d="M120 6l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#F4D49A"/>
+ <g class="lights">{% for x,y,c in [(105,70,'#e06b68'),(137,88,'#F4D49A'),(96,108,'#9fd4ee'),(125,122,'#e06b68'),(158,138,'#B9A8D0'),(80,145,'#F4D49A'),(112,152,'#fff'),(142,166,'#9fd4ee'),(70,176,'#e06b68'),(100,180,'#F4D49A'),(170,178,'#e06b68')] %}<circle cx="{{x}}" cy="{{y}}" r="6" fill="{{c}}"/>{% endfor %}</g>
+ <g fill="#fff"><circle cx="34" cy="180" r="18"/><circle cx="34" cy="154" r="12"/><circle cx="208" cy="180" r="18"/><circle cx="208" cy="154" r="12"/></g>
+ <g fill="#142B3D"><circle cx="30" cy="152" r="2"/><circle cx="38" cy="152" r="2"/><circle cx="204" cy="152" r="2"/><circle cx="212" cy="152" r="2"/></g>
+ <path d="M24 165h20M198 165h20" stroke="#B84D4C" stroke-width="5"/>
+{% endif %}
+</svg>
+{%- endmacro %}
+
+{% macro landscape(bridge=false) -%}
+<svg class="landscape" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <g class="layer" data-depth="6"><path d="M-40 470L170 230l120 130L470 170l210 270 150-190 160 190 120-120 130 150v100H-40z" fill="#36607a"/><path d="M170 230l48 52-30-8-20 16-22-10-20 14zM470 170l60 77-34-12-22 22-26-18-30 14zM830 250l52 62-30-10-20 18-24-14-22 8z" fill="#C8DDE8"/></g>
+ <g class="layer" data-depth="12"><path d="M-40 500Q230 390 520 480T1240 440v300H-40z" fill="#8fb0c4"/>{% for i in range(17) %}{{ pine(i*76, 470 + (i*37)%30, 0.42 + (i%3)*0.06, '#2c5563') }}{% endfor %}
+  <g transform="translate(470 432)">{% for x in (0,52,104,156,208) %}<path d="M{{x}} 14h36v30h-36z" fill="#203E55"/><path d="M{{x-6}} 18l24-22 24 22z" fill="#F8F5EC"/><path class="window" d="M{{x+12}} 24h11v11h-11z" fill="#F4D49A"/>{% endfor %}</g></g>
+ <g class="layer" data-depth="20"><path d="M-40 560Q300 480 640 550t600-60v260H-40z" fill="#C8DDE8"/><path d="M-40 620Q340 560 700 630t540-40v160H-40z" fill="#F8F5EC"/>
+  <path d="M560 720C700 640 480 600 610 545s60-60 20-75" fill="none" stroke="#d9c9a8" stroke-width="34" stroke-linecap="round" opacity=".7"/>
+  {% if bridge %}<ellipse cx="300" cy="640" rx="150" ry="34" fill="#9fd4ee"/><path d="M225 640q75-62 150 0" fill="none" stroke="#8c5a3c" stroke-width="15"/><path d="M225 615q75-62 150 0M240 638v-33M270 620v-36M300 610v-38M330 620v-36M360 638v-33" fill="none" stroke="#6e432c" stroke-width="5"/>
+  {% for x,y in [(640,706),(722,668),(520,640),(650,598),(560,566),(690,540)] %}<g transform="translate({{x}} {{y}})" fill="none" stroke-width="8" stroke-linecap="round"><path d="M0 0v-42q0-15 17-9" stroke="#fff"/><path d="M0 0v-42q0-15 17-9" stroke="#B84D4C" stroke-dasharray="7 8"/></g>{% endfor %}
+  {% for x in (90,475,730,1110) %}<path d="M{{x}} 650v-90" stroke="#142B3D" stroke-width="6"/><circle class="window" cx="{{x}}" cy="552" r="12" fill="#F4D49A"/>{% endfor %}
+  <g transform="translate(880 635)"><circle r="30" fill="#fff" stroke="#C8DDE8" stroke-width="3"/><circle cy="-42" r="19" fill="#fff" stroke="#C8DDE8" stroke-width="3"/><path d="M-20-56h40M-12-58v-18h24v18" stroke="#142B3D" stroke-width="7" fill="#142B3D"/><path d="M0-40l18 4-18 3z" fill="#d9822b"/><path d="M-17-27h34" stroke="#B84D4C" stroke-width="8"/></g>{% endif %}
+  {{ pine(40,640,1.25) }}{{ pine(120,690,1.5) }}{{ pine(1165,660,1.55) }}{{ pine(1060,700,1.1) }}</g>
+</svg>
+{%- endmacro %}
